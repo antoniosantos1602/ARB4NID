@@ -718,10 +718,11 @@
             };
 
             html += rowLabel(lbl);
-            html += valueCell(pp.p25);
+            // Percentis calculados sobre a penalização: P25 da reputação = 1 - P75 da penalização
+            html += valueCell(pp.p75);
             html += valueCell(pp.p50);
             html += valueCell(pp.mean);
-            html += valueCell(pp.p75);
+            html += valueCell(pp.p25);
         });
 
         html += `</div>`;
@@ -842,10 +843,11 @@
             const pp  = ppDim || {};
             const lbl = models.length > 1 ? r.attack_name : `${r.attack_name} — ${r.model_name}`;
             html += rowLabel(lbl);
-            html += valueCell(pp.p25  ?? 0);
+            // Percentis calculados sobre a penalização: P25 da reputação = 1 - P75 da penalização
+            html += valueCell(pp.p75  ?? 0);
             html += valueCell(pp.p50  ?? 0);
             html += valueCell(pp.mean ?? 0);
-            html += valueCell(pp.p75  ?? 0);
+            html += valueCell(pp.p25  ?? 0);
         });
         html += `</div>`;
         container.innerHTML = html;
@@ -941,10 +943,11 @@
             const pp  = (r.penalty_percentiles || {})['dependency'] || {};
             const lbl = models.length > 1 ? r.attack_name : `${r.attack_name} — ${r.model_name}`;
             html += rowLabel(lbl);
-            html += valueCell(pp.p25,  rowColor);
+            // Percentis calculados sobre a penalização: P25 da reputação = 1 - P75 da penalização
+            html += valueCell(pp.p75,  rowColor);
             html += valueCell(pp.p50,  rowColor);
             html += valueCell(pp.mean, rowColor);
-            html += valueCell(pp.p75,  rowColor);
+            html += valueCell(pp.p25,  rowColor);
         });
 
         html += `</div>`;
