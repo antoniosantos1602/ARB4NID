@@ -50,8 +50,8 @@ class ZOOAttack(BaseAttack):
                 abort_early=True,
                 use_resize=False,
                 use_importance=True,
-                nb_parallel=1,
-                batch_size=1,
+                nb_parallel=120,
+                batch_size=128,
                 variable_h=0.0001,
             )
 

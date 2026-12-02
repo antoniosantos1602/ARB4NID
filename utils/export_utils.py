@@ -232,7 +232,7 @@ class AdversarialExporter:
             lines += [f"Dataset has **{n_bin_cols}** binary features.\n",
                       "| Metric | Reputation (%) | Interpretation |",
                       "|---|---|---|"]
-            for key, label in [('p25','P25'), ('p50','Median (P50)'), ('mean','Mean'), ('p75','P75')]:
+            for key, label in [('p75','P25'), ('p50','Median (P50)'), ('mean','Mean'), ('p25','P75')]:  # chaves da penalização: P25 da reputação = 1 - P75 da penalização
                 pen = _f(bin_pp.get(key, 0), 4)
                 rep_pct = round((1 - pen) * 100, 1)
                 lines.append(f"| **{label}** | {rep_pct}% | ~{round((1-pen) * n_bin_cols, 1)} of {n_bin_cols} binary features respected |")
@@ -246,7 +246,7 @@ class AdversarialExporter:
             lines += [f"Dataset has **{n_int_cols}** integer features.\n",
                       "| Metric | Reputation (%) | Interpretation |",
                       "|---|---|---|"]
-            for key, label in [('p25','P25'), ('p50','Median (P50)'), ('mean','Mean'), ('p75','P75')]:
+            for key, label in [('p75','P25'), ('p50','Median (P50)'), ('mean','Mean'), ('p25','P75')]:  # chaves da penalização: P25 da reputação = 1 - P75 da penalização
                 pen = _f(int_pp.get(key, 0), 4)
                 rep_pct = round((1 - pen) * 100, 1)
                 lines.append(f"| **{label}** | {rep_pct}% | ~{round((1-pen) * n_int_cols, 1)} of {n_int_cols} integer features respected |")
@@ -268,7 +268,7 @@ class AdversarialExporter:
                 lines += ["", "**Mahalanobis Reputation:**",
                           "| Metric | Reputation (%) | Interpretation |",
                           "|---|---|---|"]
-                for key, label in [('p25','P25'), ('p50','Median (P50)'), ('mean','Mean'), ('p75','P75')]:
+                for key, label in [('p75','P25'), ('p50','Median (P50)'), ('mean','Mean'), ('p25','P75')]:  # chaves da penalização: P25 da reputação = 1 - P75 da penalização
                     pen = _f(mah_pp.get(key, 0), 4)
                     rep_pct = round((1 - pen) * 100, 1)
                     lines.append(f"| **{label}** | {rep_pct}% | {rep_pct}% of successful examples within the expected statistical distribution |")
@@ -283,7 +283,7 @@ class AdversarialExporter:
             if dep_pp:
                 lines += ["| Metric | Reputation (%) | Interpretation |",
                           "|---|---|---|"]
-                for key, label in [('p25','P25'), ('p50','Median (P50)'), ('mean','Mean'), ('p75','P75')]:
+                for key, label in [('p75','P25'), ('p50','Median (P50)'), ('mean','Mean'), ('p25','P75')]:  # chaves da penalização: P25 da reputação = 1 - P75 da penalização
                     pen = _f(dep_pp.get(key, 0), 4)
                     rep_pct = round((1 - pen) * 100, 1)
                     lines.append(f"| **{label}** | {rep_pct}% | {rep_pct}% of dependency rules respected |")
